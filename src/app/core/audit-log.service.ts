@@ -59,8 +59,20 @@ export class AuditLogService {
   async openTextFile(date: string, deviceName: string, deviceId: string): Promise<void> {
     const safeDate = /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : this.today();
     const filename = this.filename(safeDate, deviceName);
-    const contents = this.asText(safeDate, deviceName, deviceId);
+    let contents = this.asText(safeDate, deviceName, deviceId, safeDate === this.today());
     if (Capacitor.isNativePlatform()) {
+      if (safeDate !== this.today()) {
+        try {
+          const stored = await Filesystem.readFile({
+            path: `logs/${filename}`,
+            directory: Directory.Data,
+            encoding: Encoding.UTF8,
+          });
+          if (typeof stored.data === 'string') contents = stored.data;
+        } catch {
+          // Si no existe el TXT privado, reconstruye el histórico sin resumen.
+        }
+      }
       const file = await Filesystem.writeFile({ path: filename, data: contents, directory: Directory.Cache, encoding: Encoding.UTF8 });
       await Share.share({
         title: `Registro STOP TEN ${safeDate}`,
@@ -91,22 +103,39 @@ export class AuditLogService {
   private async persistNativeFile(date: string, deviceName: string, deviceId: string): Promise<void> {
     await Filesystem.writeFile({
       path: `logs/${this.filename(date, deviceName)}`,
-      data: this.asText(date, deviceName, deviceId),
+      data: this.asText(date, deviceName, deviceId, false),
       directory: Directory.Data,
       encoding: Encoding.UTF8,
       recursive: true,
     });
   }
 
-  private asText(date: string, deviceName: string, deviceId: string): string {
+  private asText(date: string, deviceName: string, deviceId: string, includeSummary: boolean): string {
     const entries = this.read(date);
-    const games = entries.filter((entry) => entry.includes('] PARTIDA |')).length;
-    const winners = entries.filter((entry) => entry.includes('] PARTIDA |') && entry.includes('ganador=sí')).length;
-    return [
-      'STOP TEN - REGISTRO DIARIO', `Fecha: ${date}`, `Dispositivo: ${deviceName}`, `ID técnico: ${deviceId}`,
-      `Total de partidas: ${games}`, `Ganadores: ${winners}`, `Total de eventos: ${entries.length}`,
-      '------------------------------------------------------------', ...entries, '',
-    ].join('\r\n');
+    const header = ['STOP TEN - REGISTRO DIARIO', `Fecha: ${date}`, `Dispositivo: ${deviceName}`, `ID técnico: ${deviceId}`];
+    if (includeSummary) {
+      const games = entries.filter((entry) => entry.includes('] PARTIDA |'));
+      const winners = games.filter((entry) => entry.includes('ganador=sí'));
+      const uniquePlayers = new Set(
+        games.map((entry) => entry.match(/jugador="([^"]*)"/)?.[1].trim().toLocaleLowerCase()).filter(Boolean),
+      );
+      const winnersWithFive = winners.filter((entry) => entry.includes('descuento=5%')).length;
+      const winnersWithTen = winners.filter((entry) => entry.includes('descuento=10%')).length;
+      const regularWinners = winners.filter((entry) => entry.includes('descuento=ninguno')).length;
+      header.push(
+        '',
+        'RESUMEN DEL DÍA',
+        `Participaciones: ${games.length}`,
+        `Participantes únicos: ${uniquePlayers.size}`,
+        `Ganadores totales: ${winners.length}`,
+        `Ganadores normales: ${regularWinners}`,
+        `Ganadores con 5% de descuento: ${winnersWithFive}`,
+        `Ganadores con 10% de descuento: ${winnersWithTen}`,
+        `No ganadores: ${games.length - winners.length}`,
+        `Eventos registrados: ${entries.length}`,
+      );
+    }
+    return [...header, '------------------------------------------------------------', ...entries, ''].join('\r\n');
   }
 
   private read(date: string): string[] {

@@ -124,6 +124,8 @@ El objetivo existe en el modelo y permanece en 10 segundos; actualmente no se ex
 
 En Android, cada actualización sobrescribe la representación completa del TXT diario dentro de `Directory.Data/logs` y, al compartir, crea una copia temporal en caché. En web genera un `Blob` UTF-8 descargable. El formato de nombre es `stop-ten-YYYY-MM-DD-nombre-tablet.txt`.
 
+El archivo privado se conserva sin métricas calculadas. Al compartir el día actual, `AuditLogService` genera en memoria un resumen con participaciones, jugadores únicos, ganadores normales, ganadores con 5 %, ganadores con 10 % y no ganadores. Para una fecha anterior, Android lee el TXT privado existente y lo comparte sin recalcular el resumen; si no está disponible, reconstruye el histórico local sin resumen.
+
 Las fechas internas de cada evento se guardan en ISO 8601/UTC. El encabezado de exportación usa la fecha y hora local del dispositivo.
 
 ## 7. Entorno de desarrollo

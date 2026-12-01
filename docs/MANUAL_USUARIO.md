@@ -136,6 +136,8 @@ Cada registro incluye:
 - Cada partida: fecha y hora, jugador, tiempo, diferencia, resultado, descuento y dispositivo.
 - Cada configuración guardada: reglas y opciones activadas.
 
+Al abrir el registro del día actual, la aplicación agrega un resumen con participaciones, participantes únicos, ganadores totales, ganadores normales, descuentos del 5 %, descuentos del 10 % y no ganadores. Los registros de fechas anteriores se comparten tal como fueron conservados, sin calcular un resumen nuevo.
+
 El PIN administrativo nunca se escribe en el log.
 
 Para abrirlo:
