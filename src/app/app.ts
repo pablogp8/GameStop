@@ -2,7 +2,6 @@ import { Component, HostListener, computed, inject, signal } from '@angular/core
 import { FormsModule } from '@angular/forms';
 import { Capacitor } from '@capacitor/core';
 import { Haptics, ImpactStyle, NotificationType } from '@capacitor/haptics';
-import { ScreenOrientation } from '@capacitor/screen-orientation';
 import { SplashScreen } from '@capacitor/splash-screen';
 import { StatusBar } from '@capacitor/status-bar';
 import { GameTimerService } from './core/game-timer.service';
@@ -191,7 +190,6 @@ export class App {
 
   private async initializeNativeApp(): Promise<void> {
     await Promise.allSettled([
-      ScreenOrientation.lock({ orientation: 'landscape' }),
       StatusBar.hide(),
     ]);
     await SplashScreen.hide({ fadeOutDuration: 250 });
