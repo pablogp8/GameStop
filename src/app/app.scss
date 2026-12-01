@@ -47,15 +47,15 @@ nav button{color:#fff;background:rgba(255,255,255,.08);transition:background .18
 nav{gap:6px}nav button{padding:8px 15px;font-size:13px}
 .game-screen{min-height:calc(100dvh - 68px);grid-template-columns:minmax(250px,.72fr) minmax(460px,1.28fr) auto;gap:clamp(24px,4vw,64px);padding:clamp(24px,4vh,48px) clamp(18px,5vw,72px)}
 .game-copy h1{font-size:clamp(34px,4.2vw,60px)}
-.game-copy .instructions{font-size:clamp(15px,1.15vw,18px);line-height:1.5}
+.game-copy h1{margin-bottom:30px}.hero-logo{display:block;width:min(100%,510px);height:auto;border-radius:18px;background:#000;box-shadow:0 18px 44px rgba(70,40,0,.24)}
 .game-card{min-height:580px;padding:32px 28px;border-radius:32px}
 .stop-button{width:clamp(250px,23vw,310px);height:clamp(250px,23vw,310px)}
 .stop-button span{font-size:clamp(38px,4vw,52px)}
 .stop-button.start span{font-size:clamp(28px,3vw,38px)}
 .timer{margin:10px 0 26px}
 .hint{margin-top:24px}
-@media(max-width:950px){.game-screen{grid-template-columns:1fr;padding-top:24px}.game-copy h1{margin-bottom:12px}.game-copy .instructions{margin-bottom:0}.game-card{min-height:560px}.stop-button{width:min(280px,68vw);height:min(280px,68vw)}}
-@media(max-width:600px){.topbar{height:60px;padding:6px 10px}.brand-logo{width:122px;height:40px}.game-screen{min-height:calc(100dvh - 60px);padding:18px 12px 28px;gap:16px}.game-copy .eyebrow{margin:0 0 6px}.game-copy h1{font-size:32px;margin:0 0 8px}.game-copy .instructions{font-size:14px;line-height:1.4}.game-card{min-height:500px;padding:24px 14px}.stop-button{width:min(235px,72vw);height:min(235px,72vw)}.stop-button span{font-size:40px}.stop-button.start span{font-size:29px}nav button{padding:7px 9px;font-size:11px}.admin-nav{font-size:15px}}
+@media(max-width:950px){.game-screen{grid-template-columns:1fr;padding-top:24px}.game-copy h1{margin-bottom:20px}.hero-logo{margin-inline:auto;width:min(460px,84vw)}.game-card{min-height:560px}.stop-button{width:min(280px,68vw);height:min(280px,68vw)}}
+@media(max-width:600px){.topbar{height:60px;padding:6px 10px}.brand-logo{width:122px;height:40px}.game-screen{min-height:calc(100dvh - 60px);padding:18px 12px 28px;gap:16px}.game-copy h1{font-size:32px;margin:0 0 16px}.hero-logo{width:min(360px,90vw);border-radius:12px}.game-card{min-height:500px;padding:24px 14px}.stop-button{width:min(235px,72vw);height:min(235px,72vw)}.stop-button span{font-size:40px}.stop-button.start span{font-size:29px}nav button{padding:7px 9px;font-size:11px}.admin-nav{font-size:15px}}
 .simple-result-status{font-size:clamp(17px,2vw,24px);margin-bottom:18px}.simple-result{display:grid;justify-items:center;gap:12px;width:min(100%,390px);padding:28px;border:2px solid #e1b4ae;border-radius:24px;background:#fff0ed;color:#9b241b}.simple-result span{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#d92d20;color:#fff;font-size:44px;font-weight:900}.simple-result strong{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em}.simple-result.success{border-color:#9ad0ad;background:#e4f6e9;color:#0b6536}.simple-result.success span{background:#147a43}
 .sound-settings{border-color:#c5b5e8;background:#f2edff}.sound-settings .switch-row input[type=checkbox]{accent-color:#6d3dc1}
 .log-actions{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px;border:1px solid rgba(21,21,21,.16);border-radius:18px;background:#fff}.log-actions>div{min-width:0}.log-actions strong{display:block}.log-actions small{display:block;margin-top:6px;color:#706451}.log-actions button{flex:0 0 auto;border:0;border-radius:999px;padding:12px 18px;background:#151515;color:#fff;font-weight:800;cursor:pointer}.log-message{margin:0;color:#0b6536;font-weight:700}.admin-login>button{margin-bottom:0}
