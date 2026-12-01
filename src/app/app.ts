@@ -191,7 +191,7 @@ export class App {
 
   private async initializeNativeApp(): Promise<void> {
     await Promise.allSettled([
-      ScreenOrientation.lock({ orientation: 'portrait' }),
+      ScreenOrientation.lock({ orientation: 'landscape' }),
       StatusBar.hide(),
     ]);
     await SplashScreen.hide({ fadeOutDuration: 250 });

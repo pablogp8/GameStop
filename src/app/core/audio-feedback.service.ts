@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class AudioFeedbackService {
-  private readonly volumeMultiplier = 1.5;
+  private readonly volumeMultiplier = 2.25;
   private context?: AudioContext;
   private clockTimer?: number;
   private clockGeneration = 0;
